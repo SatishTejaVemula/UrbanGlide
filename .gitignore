@@ -1,0 +1,33 @@
+﻿# Java / Spring Boot
+**/target/
+**/*.class
+*.log
+
+# React / Node
+**/node_modules/
+**/dist/
+**/build/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+**/application-local.properties
+**/application-local.yml
+
+# IDE files
+.idea/
+.vscode/
+.metadata/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+
+**/uploads/
+*.zip
