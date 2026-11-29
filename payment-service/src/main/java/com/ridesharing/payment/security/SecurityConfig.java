@@ -52,7 +52,7 @@ public class SecurityConfig {
 
 				.authorizeHttpRequests(auth -> auth
 
-						.requestMatchers("/actuator/health", "/actuator/info").permitAll()
+						.requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/info").permitAll()
 
 						.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 

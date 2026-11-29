@@ -1,4 +1,4 @@
-﻿# Java / Spring Boot
+# Java / Spring Boot
 **/target/
 **/*.class
 *.log
@@ -31,3 +31,17 @@ Thumbs.db
 
 **/uploads/
 *.zip
+
+# ---- Terraform ----
+# State files (may contain secrets — NEVER commit)
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+terraform/terraform.tfstate
+terraform/terraform.tfstate.*
+terraform/*.tfvars
+# Allow the example template
+!terraform/terraform.tfvars.example
+
+# SSH private keys
+*.pem
+*.key

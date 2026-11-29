@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 import DriverSidebar from "../components/driver/DriverSidebar";
 import DriverTopbar from "../components/driver/DriverTopbar";
 
-const API_URL = "http://localhost:8080";
+const API_URL = "";
 
 const DriverLayout = () => {
     const navigate = useNavigate();

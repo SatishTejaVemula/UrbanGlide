@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { Menu, UserRound, LogOut, Sparkles } from "lucide-react";
 
-const API_URL = "http://localhost:8080";
+const API_URL = "";
 
 const PassengerTopbar = ({
     onMenuClick,

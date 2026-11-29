@@ -24,7 +24,7 @@ import { useOutletContext } from "react-router-dom";
 import StatCard from "../../components/driver/StatCard";
 import RideCard from "../../components/driver/RideCard";
 
-const API_URL = "http://localhost:8080";
+const API_URL = "";
 const DriverDashboard = () => {
     const navigate = useNavigate();
 

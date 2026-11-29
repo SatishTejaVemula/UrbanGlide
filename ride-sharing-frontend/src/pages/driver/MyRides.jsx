@@ -22,7 +22,7 @@ import {
     Gauge,
 } from "lucide-react";
 
-const API_URL = "http://localhost:8080";
+const API_URL = "";
 
 const MyRides = () => {
     const navigate = useNavigate();

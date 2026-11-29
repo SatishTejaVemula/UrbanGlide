@@ -18,7 +18,7 @@ import {
     Loader2,
 } from "lucide-react";
 
-const API_URL = "http://localhost:8080";
+const API_URL = "";
 
 const Profile = () => {
     const navigate = useNavigate();

@@ -3,6 +3,10 @@ package com.ridesharing.user.service;
 import com.ridesharing.user.entity.UserProfile;
 import com.ridesharing.user.repository.UserProfileRepository;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -16,21 +20,30 @@ import java.util.UUID;
 @Service
 public class UserProfileService {
 
+	private static final Logger logger = LoggerFactory.getLogger(UserProfileService.class);
+
 	private final UserProfileRepository repository;
 
-	private final Path uploadDirectory = Paths.get("uploads/profile-images");
+	private final Path uploadDirectory;
 
 	public UserProfileService(UserProfileRepository repository) {
+		this(repository, Paths.get("uploads/profile-images"));
+	}
 
+	@Autowired
+	public UserProfileService(UserProfileRepository repository,
+			@Value("${app.uploads.directory:uploads/profile-images}") String uploadDirectory) {
+		this(repository, Paths.get(uploadDirectory));
+	}
+
+	private UserProfileService(UserProfileRepository repository, Path uploadDirectory) {
 		this.repository = repository;
-
+		this.uploadDirectory = uploadDirectory.toAbsolutePath().normalize();
 		try {
-
-			Files.createDirectories(uploadDirectory);
-
+			Files.createDirectories(this.uploadDirectory);
 		} catch (IOException e) {
-
-			throw new RuntimeException("Could not create profile image directory", e);
+			logger.error("Could not create profile image directory at {}", this.uploadDirectory, e);
+			throw new IllegalStateException("Could not create profile image directory at " + this.uploadDirectory, e);
 		}
 	}
 
@@ -139,14 +152,11 @@ public class UserProfileService {
 		Path destination = uploadDirectory.resolve(fileName);
 
 		try {
-
 			Files.copy(file.getInputStream(), destination, StandardCopyOption.REPLACE_EXISTING);
-
 			return fileName;
-
 		} catch (IOException e) {
-
-			throw new RuntimeException("Failed to save profile image", e);
+			logger.error("Failed to save profile image to {}", destination, e);
+			throw new IllegalStateException("Failed to save profile image to " + destination, e);
 		}
 	}
 
@@ -158,14 +168,10 @@ public class UserProfileService {
 		}
 
 		try {
-
 			Path oldFile = uploadDirectory.resolve(fileName);
-
 			Files.deleteIfExists(oldFile);
-
 		} catch (IOException e) {
-
-			System.out.println("Could not delete old profile image: " + e.getMessage());
+			logger.warn("Could not delete old profile image {}", uploadDirectory.resolve(fileName), e);
 		}
 	}
 

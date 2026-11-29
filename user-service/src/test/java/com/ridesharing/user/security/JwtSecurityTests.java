@@ -28,7 +28,7 @@ import jakarta.servlet.FilterChain;
 class JwtSecurityTests {
 
     private static final String SECRET =
-            "rideSharingSecretKeyForJwtAuthentication2026Secure";
+            "test-jwt-secret-for-user-unit-tests-only-2026";
 
     private final SecretKey key = Keys.hmacShaKeyFor(
             SECRET.getBytes(StandardCharsets.UTF_8)
@@ -39,7 +39,7 @@ class JwtSecurityTests {
 
     @BeforeEach
     void setUp() {
-        jwtService = new JwtService();
+        jwtService = new JwtService(SECRET);
         filter = new JwtAuthenticationFilter(jwtService);
         SecurityContextHolder.clearContext();
     }

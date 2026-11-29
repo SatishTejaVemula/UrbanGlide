@@ -5,7 +5,7 @@ import axios from "axios";
 import PassengerSidebar from "../components/passenger/PassengerSidebar";
 import PassengerTopbar from "../components/passenger/PassengerTopbar";
 
-const API_URL = "http://localhost:8080";
+const API_URL = "";
 
 const PassengerLayout = () => {
     const navigate = useNavigate();

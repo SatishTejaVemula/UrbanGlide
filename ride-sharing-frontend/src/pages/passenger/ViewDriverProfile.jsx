@@ -13,7 +13,7 @@ import {
     Star,
 } from "lucide-react";
 
-const API_URL = "http://localhost:8080";
+const API_URL = "";
 
 const ViewDriverProfile = () => {
     const navigate = useNavigate();

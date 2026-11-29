@@ -47,6 +47,8 @@ public class SecurityConfig {
 
 				.authorizeHttpRequests(auth -> auth
 
+						.requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
+
 						.requestMatchers("/api/users/test").permitAll()
 
 						.requestMatchers(HttpMethod.GET, "/api/users/profile-images/**").permitAll()

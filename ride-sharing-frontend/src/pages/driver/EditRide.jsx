@@ -20,7 +20,7 @@ import {
     Info,
 } from "lucide-react";
 
-const API_URL = "http://localhost:8080";
+const API_URL = "";
 
 const EditRide = () => {
     const navigate = useNavigate();

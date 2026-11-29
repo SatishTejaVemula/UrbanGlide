@@ -33,7 +33,7 @@ import io.jsonwebtoken.security.Keys;
 class JwtSecurityTests {
 
     private static final String SECRET =
-            "rideSharingSecretKeyForJwtAuthentication2026Secure";
+            "test-jwt-secret-for-ride-unit-tests-only-2026";
 
     private final SecretKey key = Keys.hmacShaKeyFor(
             SECRET.getBytes(StandardCharsets.UTF_8)
@@ -49,7 +49,7 @@ class JwtSecurityTests {
     @BeforeEach
     void setUp() {
 
-        jwtService = new JwtService();
+        jwtService = new JwtService(SECRET);
 
         jwtAuthenticationFilter =
                 new JwtAuthenticationFilter(mockedJwtService);

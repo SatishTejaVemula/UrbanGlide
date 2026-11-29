@@ -17,7 +17,7 @@ import {
     X,
 } from "lucide-react";
 
-const API_URL = "http://localhost:8080";
+const API_URL = "";
 
 const DriverBookings = () => {
     const navigate = useNavigate();

@@ -32,12 +32,12 @@ class JwtSecurityTests {
     private JwtAuthenticationFilter jwtAuthenticationFilter;
 
     private static final String SECRET =
-            "rideSharingSecretKeyForJwtAuthentication2026Secure";
+            "test-jwt-secret-for-auth-unit-tests-only-2026";
 
     @BeforeEach
     void setUp() {
 
-        jwtService = new JWTService();
+        jwtService = new JWTService(SECRET);
 
         jwtAuthenticationFilter =
                 new JwtAuthenticationFilter(jwtService);

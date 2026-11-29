@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 
-const API_URL = "http://localhost:8080";
+const API_URL = "";
 
 const FindRides = () => {
     const navigate = useNavigate();

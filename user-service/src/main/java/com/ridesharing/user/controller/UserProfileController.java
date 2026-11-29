@@ -9,6 +9,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
 import org.springframework.http.MediaType;
@@ -22,6 +23,9 @@ import org.springframework.web.multipart.MultipartFile;
 public class UserProfileController {
 
 	private final UserProfileService userProfileService;
+
+	@Value("${app.uploads.directory:uploads/profile-images}")
+	private String uploadDirectory = "uploads/profile-images";
 
 	public UserProfileController(UserProfileService userProfileService) {
 		this.userProfileService = userProfileService;
@@ -76,16 +80,16 @@ public class UserProfileController {
 
 		System.out.println("PROFILE IMAGE REQUEST: " + fileName);
 
-		Path uploadDirectory = Paths.get("uploads", "profile-images").toAbsolutePath().normalize();
+		Path uploadPath = Paths.get(uploadDirectory).toAbsolutePath().normalize();
 
-		Path filePath = uploadDirectory.resolve(fileName).normalize();
+		Path filePath = uploadPath.resolve(fileName).normalize();
 
-		System.out.println("IMAGE DIRECTORY: " + uploadDirectory);
+		System.out.println("IMAGE DIRECTORY: " + uploadPath);
 
 		System.out.println("IMAGE PATH: " + filePath);
 
 		// Security protection against ../
-		if (!filePath.startsWith(uploadDirectory)) {
+		if (!filePath.startsWith(uploadPath)) {
 
 			System.out.println("INVALID IMAGE PATH");
 

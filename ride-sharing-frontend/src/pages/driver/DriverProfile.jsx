@@ -18,7 +18,7 @@ import {
 import DriverSidebar from "../../components/driver/DriverSidebar";
 import DriverTopbar from "../../components/driver/DriverTopbar";
 
-const API_URL = "http://localhost:8080";
+const API_URL = "";
 
 const DriverProfile = () => {
     const navigate = useNavigate();
